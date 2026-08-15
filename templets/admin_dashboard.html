@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Welcome back, {{ session.get('admin_name') }} 👋</h1>
+    <p>Here's what's happening across the campus today.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="num">{{ total_students }}</div>
+        <div class="label">Total Students</div>
+    </div>
+    <div class="stat-card orange">
+        <div class="num">{{ total_courses }}</div>
+        <div class="label">Active Courses</div>
+    </div>
+    <div class="stat-card green">
+        <div class="num">{{ total_attendance }}</div>
+        <div class="label">Attendance Records</div>
+    </div>
+</div>
+
+<div class="quick-links">
+    <a href="{{ url_for('add_student') }}" class="quick-link-card">
+        <div class="icon">➕</div>
+        <div><div class="title">Add Student</div><div class="desc">Register a new student</div></div>
+    </a>
+    <a href="{{ url_for('add_course') }}" class="quick-link-card">
+        <div class="icon">📘</div>
+        <div><div class="title">Add Course</div><div class="desc">Create a new course</div></div>
+    </a>
+    <a href="{{ url_for('mark_attendance') }}" class="quick-link-card">
+        <div class="icon">📅</div>
+        <div><div class="title">Mark Attendance</div><div class="desc">Record today's attendance</div></div>
+    </a>
+    <a href="{{ url_for('add_marks') }}" class="quick-link-card">
+        <div class="icon">📊</div>
+        <div><div class="title">Add Marks</div><div class="desc">Enter exam results</div></div>
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h3>Recently Added Students</h3>
+        <a href="{{ url_for('manage_students') }}" class="btn btn-sm btn-outline">View All</a>
+    </div>
+    {% if recent_students %}
+    <table>
+        <thead><tr><th>Roll No</th><th>Name</th><th>Course</th><th>Year</th></tr></thead>
+        <tbody>
+        {% for s in recent_students %}
+            <tr>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.course_name or '—' }}</td>
+                <td>{{ s.year_of_study }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No students added yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

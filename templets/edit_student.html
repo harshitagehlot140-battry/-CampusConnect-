@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Edit Student{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Student</h1>
+    <p>Update details for {{ student.name }}</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Roll No</label>
+                <input type="text" value="{{ student.roll_no }}" disabled>
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" required value="{{ student.name }}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required value="{{ student.email }}">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ student.phone or '' }}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" value="{{ student.dob or '' }}">
+            </div>
+            <div class="form-group">
+                <label>Year of Study</label>
+                <select name="year_of_study">
+                    {% for y in [1,2,3,4] %}
+                        <option value="{{ y }}" {% if student.year_of_study==y %}selected{% endif %}>{{ y }} Year</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="address" rows="2">{{ student.address or '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select name="course_id" required>
+                {% for c in courses %}
+                    <option value="{{ c.id }}" {% if student.course_id==c.id %}selected{% endif %}>{{ c.course_name }} ({{ c.course_code }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Save Changes</button>
+        <a href="{{ url_for('manage_students') }}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}
