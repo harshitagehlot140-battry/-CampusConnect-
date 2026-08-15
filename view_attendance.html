@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>My Attendance</h1>
+    <p>Subject-wise attendance history.</p>
+</div>
+
+<div class="table-card">
+    {% if records %}
+    <table>
+        <thead><tr><th>Subject</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+            <tr>
+                <td>{{ r.subject }}</td>
+                <td>{{ r.att_date }}</td>
+                <td><span class="badge {{ 'present' if r.status=='Present' else 'absent' }}">{{ r.status }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No attendance records found.</div>
+    {% endif %}
+</div>
+{% endblock %}

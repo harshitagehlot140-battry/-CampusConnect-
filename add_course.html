@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Add Course{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Add New Course</h1>
+    <p>Create a new course offering.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="form-group">
+            <label>Course Name</label>
+            <input type="text" name="course_name" required placeholder="e.g. Computer Science Engineering">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Course Code</label>
+                <input type="text" name="course_code" required placeholder="e.g. CSE">
+            </div>
+            <div class="form-group">
+                <label>Duration (Years)</label>
+                <input type="number" name="duration_years" min="1" max="6" required value="4">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Total Seats</label>
+            <input type="number" name="total_seats" min="1" required value="60">
+        </div>
+        <button type="submit" class="btn">Add Course</button>
+        <a href="{{ url_for('manage_courses') }}" class="btn btn-outline">Cancel</a>
+    </form>
+</div>
+{% endblock %}

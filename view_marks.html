@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Marks{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>My Marks</h1>
+    <p>Your exam performance across subjects.</p>
+</div>
+
+<div class="table-card">
+    {% if records %}
+    <table>
+        <thead><tr><th>Subject</th><th>Exam Type</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead>
+        <tbody>
+        {% for m in records %}
+        {% set pct = (m.marks_obtained / m.max_marks * 100) %}
+            <tr>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.exam_type }}</td>
+                <td>{{ m.marks_obtained }} / {{ m.max_marks }}</td>
+                <td>{{ pct | round(1) }}%</td>
+                <td>
+                    {% if pct >= 90 %}<span class="badge success">A+</span>
+                    {% elif pct >= 75 %}<span class="badge success">A</span>
+                    {% elif pct >= 60 %}<span class="badge info">B</span>
+                    {% elif pct >= 40 %}<span class="badge info">C</span>
+                    {% else %}<span class="badge error">F</span>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No marks recorded yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

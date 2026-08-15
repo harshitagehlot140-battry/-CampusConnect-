@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Manage Courses{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
+    <div>
+        <h1>Manage Courses</h1>
+        <p>All courses offered by the college.</p>
+    </div>
+    <a href="{{ url_for('add_course') }}" class="btn">+ Add Course</a>
+</div>
+
+{% if courses %}
+<div class="course-grid">
+    {% for c in courses %}
+    <div class="course-card">
+        <h3>{{ c.course_name }}</h3>
+        <span class="code">{{ c.course_code }}</span>
+        <div class="meta">⏳ Duration: {{ c.duration_years }} years</div>
+        <div class="meta">🪑 Seats: {{ c.enrolled }} / {{ c.total_seats }}</div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: {{ (c.enrolled / c.total_seats * 100) if c.total_seats else 0 }}%;"></div>
+        </div>
+        <div style="margin-top:16px;">
+            <a href="{{ url_for('delete_course', course_id=c.id) }}" class="btn btn-sm btn-danger"
+               onclick="return confirm('Delete this course?');">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="empty-state">No courses found.</div>
+{% endif %}
+{% endblock %}

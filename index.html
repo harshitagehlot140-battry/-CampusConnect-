@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Campus Connect - Home{% endblock %}
+{% block content %}
+<section class="hero" style="margin:-40px -20px 40px; border-radius: var(--radius);">
+    <h1>Welcome to <span>Campus Connect</span></h1>
+    <p>A unified College Management &amp; Student Portal to manage students, courses, attendance and academic records — all in one place.</p>
+
+    <div class="portal-cards">
+        <div class="portal-card">
+            <div class="icon">🛠️</div>
+            <h3>Admin Portal</h3>
+            <p>Manage students, courses, attendance and exam records.</p>
+            <a href="{{ url_for('admin_login') }}" class="btn">Admin Login</a>
+        </div>
+        <div class="portal-card">
+            <div class="icon">🎒</div>
+            <h3>Student Portal</h3>
+            <p>View your profile, attendance percentage and marks.</p>
+            <a href="{{ url_for('student_login') }}" class="btn btn-accent">Student Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-item">
+        <div class="icon">👨‍🎓</div>
+        <h4>Student Management</h4>
+        <p>Add, update and organize student records with course allotment.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">📚</div>
+        <h4>Course Management</h4>
+        <p>Create and track courses, seats and enrolled students.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">📅</div>
+        <h4>Attendance Tracking</h4>
+        <p>Mark daily attendance and auto-calculate percentages.</p>
+    </div>
+    <div class="feature-item">
+        <div class="icon">📊</div>
+        <h4>Marks &amp; Results</h4>
+        <p>Record exam marks and let students track performance.</p>
+    </div>
+</section>
+{% endblock %}

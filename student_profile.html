@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>My Profile</h1>
+    <p>View and update your contact information.</p>
+</div>
+
+<div class="form-card">
+    <div class="form-row">
+        <div class="form-group">
+            <label>Roll No</label>
+            <input type="text" value="{{ student.roll_no }}" disabled>
+        </div>
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" value="{{ student.name }}" disabled>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="text" value="{{ student.email }}" disabled>
+        </div>
+        <div class="form-group">
+            <label>Course</label>
+            <input type="text" value="{{ student.course_name or '—' }}" disabled>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="text" value="{{ student.dob or '—' }}" disabled>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;">
+    <p style="font-weight:600; margin-bottom:16px;">Editable Details</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ student.phone or '' }}">
+        </div>
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="address" rows="2">{{ student.address or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn">Update Profile</button>
+    </form>
+</div>
+{% endblock %}

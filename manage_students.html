@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Manage Students{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:center;">
+    <div>
+        <h1>Manage Students</h1>
+        <p>View, edit or remove student records.</p>
+    </div>
+    <a href="{{ url_for('add_student') }}" class="btn">+ Add Student</a>
+</div>
+
+<div class="table-card">
+    {% if students %}
+    <table>
+        <thead>
+            <tr><th>Roll No</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th><th>Phone</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        {% for s in students %}
+            <tr>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.course_name or '—' }}</td>
+                <td>{{ s.year_of_study }}</td>
+                <td>{{ s.phone or '—' }}</td>
+                <td class="action-links">
+                    <a href="{{ url_for('edit_student', student_id=s.id) }}" class="btn btn-sm btn-outline">Edit</a>
+                    <a href="{{ url_for('delete_student', student_id=s.id) }}" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this student?');">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No students found. <a href="{{ url_for('add_student') }}">Add one now →</a></div>
+    {% endif %}
+</div>
+{% endblock %}

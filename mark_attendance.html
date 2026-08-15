@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Mark Attendance</h1>
+    <p>Record daily attendance for students.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Student</label>
+                <select name="student_id" required>
+                    {% for s in students %}
+                        <option value="{{ s.id }}">{{ s.roll_no }} — {{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" name="subject" required placeholder="e.g. Data Structures">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="att_date" required value="{{ today }}">
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn">Save Attendance</button>
+    </form>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header"><h3>Recent Attendance Records</h3></div>
+    {% if records %}
+    <table>
+        <thead><tr><th>Roll No</th><th>Name</th><th>Subject</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+            <tr>
+                <td>{{ r.roll_no }}</td>
+                <td>{{ r.name }}</td>
+                <td>{{ r.subject }}</td>
+                <td>{{ r.att_date }}</td>
+                <td><span class="badge {{ 'present' if r.status=='Present' else 'absent' }}">{{ r.status }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No attendance records yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

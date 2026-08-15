@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="profile-header">
+    <div class="avatar">{{ student.name[0] }}</div>
+    <div>
+        <h2>{{ student.name }}</h2>
+        <p style="color:var(--text-muted);">{{ student.roll_no }} &middot; {{ student.course_name or '—' }} &middot; Year {{ student.year_of_study }}</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card green">
+        <div class="num">{{ attendance_pct }}%</div>
+        <div class="label">Attendance</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:{{ attendance_pct }}%;"></div></div>
+    </div>
+    <div class="stat-card">
+        <div class="num">{{ present_classes }}/{{ total_classes }}</div>
+        <div class="label">Classes Attended</div>
+    </div>
+    <div class="stat-card orange">
+        <div class="num">{{ marks|length }}</div>
+        <div class="label">Exam Records</div>
+    </div>
+</div>
+
+<div class="quick-links">
+    <a href="{{ url_for('view_attendance') }}" class="quick-link-card">
+        <div class="icon">📅</div>
+        <div><div class="title">View Attendance</div><div class="desc">Subject-wise attendance log</div></div>
+    </a>
+    <a href="{{ url_for('view_marks') }}" class="quick-link-card">
+        <div class="icon">📊</div>
+        <div><div class="title">View Marks</div><div class="desc">Your exam performance</div></div>
+    </a>
+    <a href="{{ url_for('student_profile') }}" class="quick-link-card">
+        <div class="icon">👤</div>
+        <div><div class="title">My Profile</div><div class="desc">Update contact details</div></div>
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header"><h3>Recent Marks</h3></div>
+    {% if marks %}
+    <table>
+        <thead><tr><th>Subject</th><th>Exam</th><th>Marks</th><th>Percentage</th></tr></thead>
+        <tbody>
+        {% for m in marks[:5] %}
+            <tr>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.exam_type }}</td>
+                <td>{{ m.marks_obtained }} / {{ m.max_marks }}</td>
+                <td>{{ (m.marks_obtained / m.max_marks * 100) | round(1) }}%</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No marks recorded yet.</div>
+    {% endif %}
+</div>
+{% endblock %}
